@@ -188,7 +188,7 @@ function Publications() {
       <ul className="pub-list">
         {list.map(p => (
           <li key={p.id} className="pub-item">
-            <Thumb kind={p.thumb} />
+            <Thumb kind={p.thumb} media={p.media} title={p.title} />
             <div className="pub-body">
               <div className="pub-meta-top">
                 <span className="mono">{p.year}</span>

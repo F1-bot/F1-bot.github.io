@@ -211,7 +211,9 @@ function Publications() {
     key: p.id,
     className: "pub-item"
   }, /*#__PURE__*/React.createElement(Thumb, {
-    kind: p.thumb
+    kind: p.thumb,
+    media: p.media,
+    title: p.title
   }), /*#__PURE__*/React.createElement("div", {
     className: "pub-body"
   }, /*#__PURE__*/React.createElement("div", {

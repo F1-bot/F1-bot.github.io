@@ -4644,9 +4644,200 @@ const THUMB_COMPONENTS = {
   "digital-twin": DigitalTwinThumb,
   tonality: TonalityThumb
 };
-function Thumb({
-  kind
+
+// ---- Media thumb: own cover art + hover preview + lightbox player ----------
+// Data names only a base path; the files follow one scheme (assets/media/):
+//   <src>-cover-{480,960,1440}.webp  16:9 cover (thumb srcset; 960 = poster)
+//   <src>-preview.{webm,mp4}         320x180, muted loop for the hover preview
+//   <src>.{webm,mp4}                 1920x1080 with sound for the lightbox
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function VideoLightbox({
+  media,
+  title,
+  onClose,
+  returnFocus
 }) {
+  const videoRef = useRef(null);
+  const closeRef = useRef(null);
+  // No usable audio output (some VMs / remote sessions) is a pipeline error,
+  // not a refusal; retry muted once so the clip still plays.
+  const playMutedInstead = () => {
+    const v = videoRef.current;
+    if (!v || v.muted) return;
+    v.muted = true;
+    v.load();
+    v.play().catch(() => {});
+  };
+  useEffect(() => {
+    const page = document.querySelector(".page");
+    const body = document.body;
+    const prev = {
+      overflow: body.style.overflow,
+      paddingRight: body.style.paddingRight
+    };
+    // Lock scroll without shifting the layout by the scrollbar's width.
+    const sbw = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (sbw > 0) body.style.paddingRight = `${sbw}px`;
+    if (closeRef.current) closeRef.current.focus();
+    if (page) page.inert = true;
+    const onKey = e => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    // Opened by a click, so sound is allowed; fall back to muted if refused.
+    const v = videoRef.current;
+    const p = v && v.play();
+    if (p && p.catch) p.catch(e => {
+      if (e.name === "NotAllowedError") playMutedInstead();
+    });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (page) page.inert = false;
+      body.style.overflow = prev.overflow;
+      body.style.paddingRight = prev.paddingRight;
+      if (returnFocus && returnFocus.current) returnFocus.current.focus();
+    };
+  }, []);
+  return ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: "vlb",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-label": title,
+    onClick: onClose
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "vlb-box",
+    onClick: e => e.stopPropagation()
+  }, /*#__PURE__*/React.createElement("video", {
+    ref: videoRef,
+    className: "vlb-video",
+    controls: true,
+    loop: true,
+    playsInline: true,
+    preload: "auto",
+    poster: `${media.src}-cover-960.webp`,
+    onError: playMutedInstead
+  }, /*#__PURE__*/React.createElement("source", {
+    src: `${media.src}.webm`,
+    type: "video/webm; codecs=\"vp9, opus\""
+  }), /*#__PURE__*/React.createElement("source", {
+    src: `${media.src}.mp4`,
+    type: "video/mp4"
+  })), /*#__PURE__*/React.createElement("button", {
+    ref: closeRef,
+    type: "button",
+    className: "vlb-close",
+    onClick: onClose,
+    "aria-label": "Close video"
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 14 14",
+    width: "14",
+    height: "14",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M3 3l8 8M11 3l-8 8",
+    stroke: "currentColor",
+    strokeWidth: "1.6",
+    strokeLinecap: "round"
+  }))))), document.body);
+}
+function MediaThumb({
+  media,
+  title
+}) {
+  const btnRef = useRef(null);
+  const videoRef = useRef(null);
+  const hovering = useRef(false);
+  const rewind = useRef(0);
+  const [playing, setPlaying] = useState(false);
+  const [open, setOpen] = useState(false);
+  const s = media.src;
+
+  // Mouse hover plays the muted preview over the cover; touch goes straight
+  // to the lightbox on tap.
+  const startPreview = e => {
+    if (e.pointerType !== "mouse" || reducedMotion()) return;
+    hovering.current = true;
+    clearTimeout(rewind.current);
+    const v = videoRef.current;
+    const p = v && v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  const stopPreview = () => {
+    hovering.current = false;
+    setPlaying(false);
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    // Rewind once faded out, so the next hover starts on the cover's frame.
+    clearTimeout(rewind.current);
+    rewind.current = setTimeout(() => {
+      if (!hovering.current) v.currentTime = 0;
+    }, 300);
+  };
+  useEffect(() => () => clearTimeout(rewind.current), []);
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    ref: btnRef,
+    type: "button",
+    className: `thumb thumb-media${playing ? " is-playing" : ""}`,
+    onPointerEnter: startPreview,
+    onPointerLeave: stopPreview,
+    onClick: () => {
+      stopPreview();
+      setOpen(true);
+    },
+    "aria-label": `Play video: ${title}`
+  }, /*#__PURE__*/React.createElement("img", {
+    src: `${s}-cover-480.webp`,
+    srcSet: `${s}-cover-480.webp 480w, ${s}-cover-960.webp 960w, ${s}-cover-1440.webp 1440w`,
+    sizes: "(max-width: 700px) 426px, 160px",
+    width: "160",
+    height: "90",
+    alt: "",
+    loading: "lazy",
+    decoding: "async"
+  }), /*#__PURE__*/React.createElement("video", {
+    ref: videoRef,
+    muted: true,
+    loop: true,
+    playsInline: true,
+    preload: "none",
+    "aria-hidden": "true",
+    onPlaying: () => {
+      if (hovering.current) setPlaying(true);
+    }
+  }, /*#__PURE__*/React.createElement("source", {
+    src: `${s}-preview.webm`,
+    type: "video/webm; codecs=\"vp9\""
+  }), /*#__PURE__*/React.createElement("source", {
+    src: `${s}-preview.mp4`,
+    type: "video/mp4"
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "thumb-badge",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 8 8",
+    width: "6",
+    height: "6"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M1.5.8v6.4L7 4z",
+    fill: "currentColor"
+  })), media.duration)), open && /*#__PURE__*/React.createElement(VideoLightbox, {
+    media: media,
+    title: title,
+    returnFocus: btnRef,
+    onClose: () => setOpen(false)
+  }));
+}
+function Thumb({
+  kind,
+  media,
+  title
+}) {
+  if (media) return /*#__PURE__*/React.createElement(MediaThumb, {
+    media: media,
+    title: title
+  });
   const Cmp = THUMB_COMPONENTS[kind] || FieldThumb;
   return /*#__PURE__*/React.createElement("div", {
     className: "thumb"

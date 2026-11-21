@@ -77,6 +77,7 @@ const PUBLICATIONS = [
     extra: "pp. 1–7",
     topic: "bim",
     thumb: "twin-verify",
+    media: { src: "assets/media/twin-verify", duration: "0:07" },
     links: {
       doi: "https://doi.org/10.1109/SIST61674.2026.11596258",
       bib: "dolhopolov2026sist",
