@@ -34,6 +34,16 @@ function ThemeToggle({ theme, setTheme }) {
   );
 }
 
+// Ukrainian flag as inline SVG: emoji flags render as the letters "UA" on Windows.
+function UaFlag() {
+  return (
+    <svg className="ua-flag" viewBox="0 0 3 2" width="15" height="10" aria-hidden="true" focusable="false">
+      <rect width="3" height="1" fill="#0057B7" />
+      <rect y="1" width="3" height="1" fill="#FFD700" />
+    </svg>
+  );
+}
+
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,6 +75,7 @@ function App() {
       <header className="top-bar">
         <a href="#about" className="brand mono" onClick={closeMenu}>
           <span>serhii.dolhopolov</span>
+          <UaFlag />
         </a>
         <nav className="top-nav">
           {NAV.map(n => (

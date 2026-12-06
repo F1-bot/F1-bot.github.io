@@ -40,6 +40,27 @@ function ThemeToggle({
     className: "mono toggle-label"
   }, theme === "light" ? "light" : "dark"));
 }
+
+// Ukrainian flag as inline SVG: emoji flags render as the letters "UA" on Windows.
+function UaFlag() {
+  return /*#__PURE__*/React.createElement("svg", {
+    className: "ua-flag",
+    viewBox: "0 0 3 2",
+    width: "15",
+    height: "10",
+    "aria-hidden": "true",
+    focusable: "false"
+  }, /*#__PURE__*/React.createElement("rect", {
+    width: "3",
+    height: "1",
+    fill: "#0057B7"
+  }), /*#__PURE__*/React.createElement("rect", {
+    y: "1",
+    width: "3",
+    height: "1",
+    fill: "#FFD700"
+  }));
+}
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -75,7 +96,7 @@ function App() {
     href: "#about",
     className: "brand mono",
     onClick: closeMenu
-  }, /*#__PURE__*/React.createElement("span", null, "serhii.dolhopolov")), /*#__PURE__*/React.createElement("nav", {
+  }, /*#__PURE__*/React.createElement("span", null, "serhii.dolhopolov"), /*#__PURE__*/React.createElement(UaFlag, null)), /*#__PURE__*/React.createElement("nav", {
     className: "top-nav"
   }, NAV.map(n => /*#__PURE__*/React.createElement("a", {
     key: n.id,
