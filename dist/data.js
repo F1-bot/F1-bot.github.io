@@ -11,7 +11,7 @@ const PROFILE = {
   location: "Kyiv, Ukraine",
   email: "dolhopolov_sy@knuba.edu.ua",
   photo: "assets/serhii.webp",
-  about: ["I am a PhD student in Computer Science at Kyiv National University of Construction and Architecture (KNUCA), advised by Dr. Tetyana Honcharenko. My published work spans computer vision for construction site analytics, BIM-driven digital twins, multimodal sentiment analysis with explainable AI, graph and sequence models for environmental and sensor forecasting, and natural language processing for the low-resource Ukrainian language.", "I lead BUDOVA, an open Ukrainian voice & text archive selected by Microsoft Research's LINGUA Open Call, where we build NLP resources for a low-resource language with construction-domain NER annotations and an ASR baseline. In parallel I head a state-funded project on AI-agent digital twins for damaged infrastructure, and contribute to work on multimodal sentiment analysis with explainable AI.", "My papers have appeared in Water (MDPI, Q1), REKS, IEEE SIST, FRUCT, Springer LNNS and CEUR-indexed proceedings; one received the DTESI 2024 Best Paper Award. I hold the Scholarship of the President of Ukraine for PhD students and have been recognized by the Victor Pinchuk Foundation's Zavtra.UA program."]
+  about: ["I am a PhD student in Computer Science at Kyiv National University of Construction and Architecture (KNUCA), advised by Dr. Tetyana Honcharenko. My published work spans computer vision for construction site analytics, BIM-driven digital twins, multimodal sentiment analysis with explainable AI, graph and sequence models for environmental and sensor forecasting, and natural language processing for the low-resource Ukrainian language.", "I lead BUDOVA, an open Ukrainian voice & text archive selected by Microsoft Research's LINGUA Open Call, where we build NLP resources for a low-resource language with construction-domain NER annotations and an ASR baseline. In parallel I head a state-funded project on AI-agent digital twins for damaged infrastructure, and contribute to work on multimodal sentiment analysis with explainable AI.", "My papers have appeared in Water (MDPI, Q1), REKS, IEEE SIST, FRUCT, Springer LNNS, CEUR-indexed proceedings and the NeurIPS 2026 Smart Buildings Challenge; one received the DTESI 2024 Best Paper Award and another took 3rd place for Round One Best Paper at NeurIPS 2026. I hold the Scholarship of the President of Ukraine for PhD students and a state scholarship of the National System of Researchers of Ukraine, and have been recognized by the Victor Pinchuk Foundation's Zavtra.UA program."]
 };
 
 // Prioritized: CV first, then scholarly identifiers, then social. Dribbble removed.
@@ -57,10 +57,31 @@ const LINKS = [{
   kind: "social"
 }];
 
-// Real publications. Topic keys: ml / cv / graph / nlp / security / bim
+// Real publications. Topic keys: ml / cv / nlp / llm / graph / security / bim / buildings
 const PUBLICATIONS = [
 // ---- 2026 ------------------------------------------------------------
 {
+  id: "pub-2026-04",
+  selected: true,
+  year: 2026,
+  title: "Seventy Watts: Supervisory HVAC Control from a Floor Plan and a Heat Balance",
+  authors: ["S. Dolhopolov"],
+  venue: "NeurIPS 2026 Workshop — The Smart Buildings Challenge",
+  extra: "Competition Track · 3rd place, Round One Best Paper",
+  award: "Best Paper · 3rd place",
+  topic: "buildings",
+  thumb: "seventy-watts",
+  media: {
+    src: "assets/media/seventy-watts",
+    duration: "0:07"
+  },
+  links: {
+    pdf: "https://openreview.net/pdf?id=7Ccmt0hXsL",
+    openreview: "https://openreview.net/forum?id=7Ccmt0hXsL",
+    award: "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/761614",
+    bib: "dolhopolov2026neurips"
+  }
+}, {
   id: "pub-2026-03",
   selected: true,
   year: 2026,
@@ -71,6 +92,10 @@ const PUBLICATIONS = [
   quartile: "Q1",
   topic: "ml",
   thumb: "glofas-biascorr",
+  media: {
+    src: "assets/media/glofas-biascorr",
+    duration: "0:07"
+  },
   links: {
     doi: "https://doi.org/10.3390/w18162055",
     code: "https://github.com/F1-bot/Explainable_Deep-Ensemble_Bias_Correction_of_GloFAS-ERA5",
@@ -102,6 +127,10 @@ const PUBLICATIONS = [
   extra: "CEUR-WS, Vol. 4220",
   topic: "llm",
   thumb: "mace",
+  media: {
+    src: "assets/media/mace",
+    duration: "0:07"
+  },
   links: {
     pdf: "https://ceur-ws.org/Vol-4220/paper17.pdf",
     bib: "dolhopolov2026cmis"
@@ -137,6 +166,10 @@ const PUBLICATIONS = [
   quartile: "Q1",
   topic: "ml",
   thumb: "hydro-ensemble",
+  media: {
+    src: "assets/media/lta-discharge",
+    duration: "0:07"
+  },
   links: {
     doi: "https://www.mdpi.com/2073-4441/17/14/2097",
     code: "https://github.com/F1-bot/lta-discharge-ensemble-ml",
@@ -154,6 +187,10 @@ const PUBLICATIONS = [
   quartile: "Q3",
   topic: "nlp",
   thumb: "xai-multimodal",
+  media: {
+    src: "assets/media/xai-multimodal",
+    duration: "0:07"
+  },
   links: {
     doi: "https://doi.org/10.32620/reks.2025.4.07",
     code: "https://github.com/F1-bot/revitalization-msa-xai",
@@ -169,6 +206,10 @@ const PUBLICATIONS = [
   extra: "pp. 1–7",
   topic: "graph",
   thumb: "sensor-graph",
+  media: {
+    src: "assets/media/water-quality",
+    duration: "0:07"
+  },
   links: {
     doi: "https://doi.org/10.1109/SIST61657.2025.11139225",
     bib: "dolhopolov2025sist_water"
@@ -183,6 +224,10 @@ const PUBLICATIONS = [
   extra: "Vol. 24, pp. 85–98",
   topic: "ml",
   thumb: "pred-vs-obs",
+  media: {
+    src: "assets/media/global-hydro",
+    duration: "0:06"
+  },
   links: {
     doi: "https://doi.org/10.37943/24DKYV6003",
     pdf: "https://journal.astanait.edu.kz/index.php/ojs/article/view/903/278",
@@ -256,6 +301,10 @@ const PUBLICATIONS = [
   quartile: "Q4",
   topic: "ml",
   thumb: "neuro-phys",
+  media: {
+    src: "assets/media/neurophysnet",
+    duration: "0:07"
+  },
   links: {
     doi: "https://link.springer.com/chapter/10.1007/978-3-031-90735-7_27",
     bib: "dolhopolov2025neurophysnet"
@@ -287,6 +336,10 @@ const PUBLICATIONS = [
   award: "Best Paper",
   topic: "cv",
   thumb: "yolo-compare",
+  media: {
+    src: "assets/media/yolo-vehicle-damage",
+    duration: "0:07"
+  },
   links: {
     pdf: "https://ceur-ws.org/Vol-3966/W3Paper10.pdf",
     bib: "dolhopolov2024yolov8_10"
@@ -373,6 +426,10 @@ const PUBLICATIONS = [
   extra: "2024",
   topic: "bim",
   thumb: "bim-cascade",
+  media: {
+    src: "assets/media/bim-multistage",
+    duration: "0:07"
+  },
   links: {
     doi: "https://doi.org/10.23919/fruct61870.2024.10516383",
     pdf: "https://www.fruct.org/files/publications/volume-35/fruct35/Dol.pdf",
@@ -461,7 +518,8 @@ const TOPIC_LABEL = {
   llm: "LLMs & Code Generation",
   graph: "Graph & Sequence Models",
   security: "Security",
-  bim: "BIM & Digital Twins"
+  bim: "BIM & Digital Twins",
+  buildings: "Smart Buildings & Control"
 };
 
 // Experience grouped by employer. Logo is either text (initial) or image path.
@@ -536,7 +594,11 @@ const PROJECTS = [{
     label: "LINGUA awardees",
     url: "https://www.microsoft.com/en-us/research/academic-program/lingua-expanding-europes-voices-in-ai/"
   }],
-  thumb: "budova"
+  thumb: "budova",
+  media: {
+    src: "assets/media/budova",
+    duration: "0:07"
+  }
 }, {
   id: "proj-02",
   title: "AI-Agent-Based Digital Twins for Damaged Infrastructure",
@@ -556,7 +618,11 @@ const PROJECTS = [{
     label: "SIST 2026 paper",
     url: "https://doi.org/10.1109/SIST61674.2026.11596258"
   }],
-  thumb: "digital-twin"
+  thumb: "digital-twin",
+  media: {
+    src: "assets/media/digital-twins",
+    duration: "0:07"
+  }
 }, {
   id: "proj-03",
   title: "Multimodal Content Tonality for Territorial Revitalization",
@@ -579,9 +645,17 @@ const PROJECTS = [{
     label: "ITTAP 2025 paper",
     url: "https://ceur-ws.org/Vol-4146/paper27.pdf"
   }],
-  thumb: "tonality"
+  thumb: "tonality",
+  media: {
+    src: "assets/media/tonality",
+    duration: "0:07"
+  }
 }];
 const AWARDS = [{
+  title: "State Scholarship of the National System of Researchers of Ukraine (young scientist)",
+  org: "Ministry of Education and Science of Ukraine · Information Technologies and Electronics",
+  date: "2026 — 2028"
+}, {
   title: "1st place — CTF 2026 UA-EE Cyber Shield",
   org: "Tallinn Mechanism · team Heart-Shaped Box",
   date: "2026"
@@ -622,6 +696,14 @@ const EDUCATION = [{
 
 // News - compact with external links.
 const NEWS = [{
+  date: "Dec 01, 2026",
+  text: "«Seventy Watts: Supervisory HVAC Control from a Floor Plan and a Heat Balance» took 3rd place in the Round One Best Paper award of the NeurIPS 2026 Smart Buildings Challenge. A single-file controller with no learned policy derives a thermal model of every zone from the floor plan and tracks zone temperatures so closely that one occupant's 70 W shows in the heat balance.",
+  url: "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/761614"
+}, {
+  date: "Nov 23, 2026",
+  text: "Became a state scholar of the National System of Researchers of Ukraine (young scientist, 2026–2028) in the «Information Technologies and Electronics» field, based on the researchers' rating (MES Order №1963 of 23 November 2026).",
+  url: "https://mon.gov.ua/npa/pro-pryznachennia-ta-finansuvannia-derzhavnykh-stypendii-naukovym-naukovo-pedahohichnym-pratsivnykam-za-rezultatamy-reitynhuvannia-u-natsionalnii-systemi-doslidnykiv-ukrainy-2"
+}, {
   date: "Aug 21, 2026",
   text: "Published «Explainable Deep Ensemble Bias Correction of GloFAS-ERA5 Streamflow» in Water (MDPI, Q1). A calibrated deep ensemble (gradient boosting + LSTM) corrects the GloFAS-ERA5 reanalysis at 135 gauges across the snow-fed transboundary Syr Darya and Amu Darya basins of Central Asia, with SHAP-based attributions and interpretable snow, melt and rain regimes.",
   url: "https://doi.org/10.3390/w18162055"

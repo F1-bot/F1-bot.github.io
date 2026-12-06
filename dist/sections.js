@@ -246,7 +246,10 @@ function Publications() {
   }, "DOI"), p.links.pdf && /*#__PURE__*/React.createElement("a", {
     href: p.links.pdf,
     className: "pill"
-  }, "PDF"), p.links.code && /*#__PURE__*/React.createElement("a", {
+  }, "PDF"), p.links.openreview && /*#__PURE__*/React.createElement("a", {
+    href: p.links.openreview,
+    className: "pill"
+  }, "OpenReview"), p.links.code && /*#__PURE__*/React.createElement("a", {
     href: p.links.code,
     className: "pill"
   }, "Code"), p.links.data && (Array.isArray(p.links.data) ? p.links.data.map((d, i) => /*#__PURE__*/React.createElement("a", {
@@ -256,7 +259,10 @@ function Publications() {
   }, d.label)) : /*#__PURE__*/React.createElement("a", {
     href: p.links.data,
     className: "pill"
-  }, "Data")), p.links.bib && /*#__PURE__*/React.createElement(BibButton, {
+  }, "Data")), p.links.award && /*#__PURE__*/React.createElement("a", {
+    href: p.links.award,
+    className: "pill"
+  }, "Award"), p.links.bib && /*#__PURE__*/React.createElement(BibButton, {
     bibKey: p.links.bib
   })))))));
 }
@@ -374,9 +380,11 @@ function Projects() {
     key: p.id,
     className: "proj-item"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "proj-thumb-wrap"
+    className: `proj-thumb-wrap${p.media ? " has-media" : ""}`
   }, /*#__PURE__*/React.createElement(Thumb, {
-    kind: p.thumb
+    kind: p.thumb,
+    media: p.media,
+    title: p.title
   }), /*#__PURE__*/React.createElement("span", {
     className: `status-pill ${p.status.toLowerCase()}`
   }, p.status)), /*#__PURE__*/React.createElement("div", {
@@ -590,7 +598,7 @@ function Footer() {
     href: l.url
   }, l.label)))), /*#__PURE__*/React.createElement("div", {
     className: "foot-base mono"
-  }, /*#__PURE__*/React.createElement("span", null, PROFILE.name, " \xB7 ", PROFILE.affiliationShort, " \xB7 ", PROFILE.location), /*#__PURE__*/React.createElement("span", null, "Last updated \xB7 April 2026")));
+  }, /*#__PURE__*/React.createElement("span", null, PROFILE.name, " \xB7 ", PROFILE.affiliationShort, " \xB7 ", PROFILE.location), /*#__PURE__*/React.createElement("span", null, "Last updated \xB7 December 2026")));
 }
 Object.assign(window, {
   Hero,

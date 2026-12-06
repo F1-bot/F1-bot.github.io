@@ -209,12 +209,14 @@ function Publications() {
               <div className="pub-links">
                 {p.links.doi && <a href={p.links.doi} className="pill">DOI</a>}
                 {p.links.pdf && <a href={p.links.pdf} className="pill">PDF</a>}
+                {p.links.openreview && <a href={p.links.openreview} className="pill">OpenReview</a>}
                 {p.links.code && <a href={p.links.code} className="pill">Code</a>}
                 {p.links.data && (Array.isArray(p.links.data)
                   ? p.links.data.map((d, i) => (
                       <a key={`data-${i}`} href={d.url} className="pill">{d.label}</a>
                     ))
                   : <a href={p.links.data} className="pill">Data</a>)}
+                {p.links.award && <a href={p.links.award} className="pill">Award</a>}
                 {p.links.bib && <BibButton bibKey={p.links.bib} />}
               </div>
             </div>
@@ -307,8 +309,8 @@ function Projects() {
       <ul className="proj-list">
         {PROJECTS.map(p => (
           <li key={p.id} className="proj-item">
-            <div className="proj-thumb-wrap">
-              <Thumb kind={p.thumb} />
+            <div className={`proj-thumb-wrap${p.media ? " has-media" : ""}`}>
+              <Thumb kind={p.thumb} media={p.media} title={p.title} />
               <span className={`status-pill ${p.status.toLowerCase()}`}>{p.status}</span>
             </div>
             <div className="proj-body">
@@ -511,7 +513,7 @@ function Footer() {
       </div>
       <div className="foot-base mono">
         <span>{PROFILE.name} · {PROFILE.affiliationShort} · {PROFILE.location}</span>
-        <span>Last updated · April 2026</span>
+        <span>Last updated · December 2026</span>
       </div>
     </footer>
   );
