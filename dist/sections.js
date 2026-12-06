@@ -23,6 +23,10 @@ function Hero() {
     className: "hero-photo"
   }, /*#__PURE__*/React.createElement("img", {
     src: PROFILE.photo,
+    srcSet: `${PROFILE.photo} 440w, ${PROFILE.photo.replace(".webp", "-660.webp")} 660w`,
+    sizes: "(max-width: 560px) 168px, (max-width: 680px) 200px, 220px",
+    width: "440",
+    height: "550",
     alt: PROFILE.name
   })), /*#__PURE__*/React.createElement("div", {
     className: "hero-text"
